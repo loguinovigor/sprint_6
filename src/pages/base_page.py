@@ -3,6 +3,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 
+
 class BasePage:
 
     def __init__(self, driver: WebDriver):
@@ -10,7 +11,7 @@ class BasePage:
 
     def find_element(self, locator):
         return self.driver.find_element(*locator)
-    
+
     def click(self, locator):
         element = self.find_element(locator)
         element.click()
@@ -18,7 +19,7 @@ class BasePage:
     def input_text(self, locator, text):
         element = self.find_element(locator)
         element.send_keys(text)
-    
+
     def waiting_visibility_element(self, locator):
         return WebDriverWait(self.driver, 5).until(expected_conditions.visibility_of_element_located(locator))
 
@@ -33,4 +34,7 @@ class BasePage:
 
     def waiting_url(self, url):
         return WebDriverWait(self.driver, 5).until(expected_conditions.url_to_be(url))
-    
+
+    def scroll_into_view(self, locator):
+        element = self.find_element(locator)
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)

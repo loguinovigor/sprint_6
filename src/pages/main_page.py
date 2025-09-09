@@ -1,13 +1,9 @@
 import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions
-import tests
-
 from conftest import driver
 from src.pages.base_page import BasePage
-from src.pages.for_who_scooter_page import ForWhoScooterPage
+
 
 class MainPageScooter(BasePage):
     COOKIE = (By.CLASS_NAME, "App_CookieButton__3cvqF")
@@ -28,7 +24,7 @@ class MainPageScooter(BasePage):
     @allure.step('Нажать на вопрос')
     def click_question_button(self, index_question):
         question = (By.XPATH, f".//div[@id='accordion__heading-{index_question}']")
-        self.driver.execute_script("arguments[0].scrollIntoView();", self.driver.find_element(*question))
+        self.scroll_into_view(question)
         self.waiting_clickable(question)
         self.click(question)
 
@@ -43,7 +39,6 @@ class MainPageScooter(BasePage):
             self.click(self.MAKE_ORDER_TOP_BUTTON)
         elif button == "down_button":
             self.click(self.MAKE_ORDER_DOWN_BUTTON)
-        return ForWhoScooterPage(self.driver)
 
     @allure.step('Нажать на кнопку самокат')
     def click_scooter_button(self):

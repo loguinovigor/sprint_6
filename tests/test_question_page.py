@@ -1,11 +1,10 @@
 import pytest
 from selenium.webdriver.remote.webdriver import WebDriver
-
 from src.pages.main_page import MainPageScooter
 
 class TestQuestionPage:
 
-    @pytest.mark.parametrize('index_question, text', 
+    @pytest.mark.parametrize('index_question, text',
         [
                 [ "0", "Сутки — 400 рублей. Оплата курьеру — наличными или картой."],
                 [ "1", "Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим."],
@@ -17,10 +16,7 @@ class TestQuestionPage:
                 [ "7", "Да, обязательно. Всем самокатов! И Москве, и Московской области."],
         ])
     def test_get_question(self, driver: WebDriver, main_page, index_question, text):
-        main_page = MainPageScooter(driver)
-        # Нажатие на кпоку cookie
-        main_page.click_cookie()
-        # Раскрытие вопроса
-        main_page.click_question_button(index_question)
-        # Проверка ответа на вопрос
-        main_page.check_question(index_question, text)
+        page = MainPageScooter(driver)
+        page.click_cookie()
+        page.click_question_button(index_question)
+        page.check_question(index_question, text)

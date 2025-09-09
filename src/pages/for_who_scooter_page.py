@@ -1,12 +1,8 @@
-from re import S
 import allure
 from selenium.webdriver.common.by import By
-from selenium.webdriver.remote.webdriver import WebDriver
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions
 
 from src.pages.base_page import BasePage
-from src.pages.rent_page import RentPage
+
 
 class ForWhoScooterPage(BasePage):
     NAME_FIELD = (By.XPATH, ".//input[@placeholder='* Имя']")
@@ -17,9 +13,6 @@ class ForWhoScooterPage(BasePage):
     PHONE_FIELD = (By.XPATH, ".//input[@placeholder='* Телефон: на него позвонит курьер']")
     NEXT_BUTTON = (By.XPATH, ".//button[text()='Далее']")
     DESCRIPTION_FOR_WHO_SCOOTER_WINDOW = (By.CLASS_NAME, "Order_Header__BZXOb")
-    
-    def __init__(self, driver: WebDriver):
-        self.driver = driver
 
     @allure.step('Проверить переход на форму "Для кого самокат"')
     def check_for_who_scotter_page(self):
@@ -57,10 +50,6 @@ class ForWhoScooterPage(BasePage):
         self.select_station()
         self.input_phone(phone)
 
-    @allure.step('Нажатие на кнопку "Далее')
+    @allure.step('Нажатие на кнопку "Далее"')
     def click_next_page_button(self):
         self.click(self.NEXT_BUTTON)
-        return RentPage(self.driver)
-    
-        
-    
