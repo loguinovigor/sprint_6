@@ -16,7 +16,7 @@ class TestQuestionPage:
                 [ "7", "Да, обязательно. Всем самокатов! И Москве, и Московской области."],
         ])
     def test_get_question(self, driver: WebDriver, main_page, index_question, text):
-        page = MainPageScooter(driver)
-        page.click_cookie()
-        page.click_question_button(index_question)
-        page.check_question(index_question, text)
+        main_page = MainPageScooter(driver)
+        main_page.click_cookie()
+        main_page.click_question_button(index_question)
+        main_page.check_question(index_question, text)
